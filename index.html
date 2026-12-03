@@ -2263,7 +2263,7 @@ Retry-After: 30
   <h2>Errors</h2>
   <p class="note">Branch on the stable <code class="inline">code</code>. Do not parse a human sentence.</p>
   <p class="lbl">Mechanism</p>
-  <p class="note">The codes on this page are the codes that exist: 401 <code class="inline">auth</code>, 403 <code class="inline">tenant</code>, 404 unknown tenant, 422 <code class="inline">validation</code> (and <code class="inline">request_invalid</code> on a bad sandbox reset), 429 plus <code class="inline">Retry-After</code>, 501 <code class="inline">unsupported</code> / parked capability, 500 opaque <code class="inline">internal_error</code>.</p>
+  <p class="note">The codes on this page are the codes that exist: 401 <code class="inline">auth</code>, 403 <code class="inline">tenant</code>, 404 unknown tenant, 422 <code class="inline">validation</code>, 429 plus <code class="inline">Retry-After</code>, 501 <code class="inline">unsupported</code> / parked capability, 500 opaque <code class="inline">internal_error</code>.</p>
   <p class="lbl">What the caller sees</p>
   <p class="note">The body is code, message, and doc_url. details is optional.</p>
     <div class="code">
@@ -2350,15 +2350,6 @@ tenant_id: sandbox-mainstreet
     <pre>curl -s "$BITLYNC_BASE/tenants/sandbox-mainstreet/audit" \
   -H "X-API-Key: $BITLYNC_KEY"</pre>
   </div>
-  <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">Sandbox reset</h3>
-  <p class="note"><code class="inline">POST /sandbox/reset</code> with <code class="inline">{"tenant_id":"sandbox-mainstreet"}</code>. Clears audit, re-syncs fixtures, writes one <code class="inline">sandbox_reset</code> event. Production tenants return 422 <code class="inline">request_invalid</code>.</p>
-  <div class="code">
-    <div class="hd"><b>POST /sandbox/reset</b><button class="copy" type="button" data-copy="curl -s -X POST &quot;$BITLYNC_BASE/sandbox/reset&quot; -H &quot;X-API-Key: $BITLYNC_KEY&quot; -H &quot;Content-Type: application/json&quot; -d '{&quot;tenant_id&quot;:&quot;sandbox-mainstreet&quot;}'">Copy</button></div>
-    <pre>curl -s -X POST "$BITLYNC_BASE/sandbox/reset" \
-  -H "X-API-Key: $BITLYNC_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"tenant_id":"sandbox-mainstreet"}'</pre>
-  </div>
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">MCP</h3>
   <p class="note">Same CanonicalService as REST. Four tools: <code class="inline">list_tickets</code>, <code class="inline">list_devices</code>, <code class="inline">list_installed_applications</code>, <code class="inline">route_finding</code>. <code class="inline">route_finding</code> is the write. Use <code class="inline">$BITLYNC_BASE</code>. </p>
   <div class="code">
@@ -2433,7 +2424,7 @@ dry_run ticket create is REST-only.</pre>
     <p class="kicker">Reference</p>
     <h1>Routes that exist today.</h1>
     <p class="lede">Auth is the <code class="inline">X-API-Key</code> header. Writes take <code class="inline">dry_run</code> (default false; writes are real). Import the OpenAPI file. This page is not the spec.</p>
-    <p class="note"><a href="openapi.json">OpenAPI 0.90.0</a> is the file on this site. The running spec is 0.94.0.</p>
+    <p class="note"><a href="openapi.json">OpenAPI 0.101.0</a>.</p>
   </div>
   <div class="two" id="ref-tickets">
     <article>
@@ -2470,7 +2461,6 @@ dry_run ticket create is REST-only.</pre>
       <tr id="ref-companies"><td><code>POST</code></td><td><code>/tenants/{tenant_id}/companies</code></td><td></td></tr>
       <tr id="ref-companies-write"><td><code>POST</code></td><td><code>/tenants/{tenant_id}/companies/write</code></td><td>Company custom-field write via vendor_native. Grant psa.company.update off by default.</td></tr>
       <tr><td><code>POST</code></td><td><code>/tenants/{tenant_id}/findings/route</code></td><td></td></tr>
-      <tr><td><code>POST</code></td><td><code>/sandbox/reset</code></td><td>Sandbox tenants only</td></tr>
     </tbody>
   </table>
   </div>
@@ -2633,7 +2623,7 @@ dry_run ticket create is REST-only.</pre>
       <p>Customer Terms, Privacy Notice, and MSP Connect Terms. Contact us requires the terms box.</p>
       <p>Docs Use cases: twelve cards. Import, map, and create customers (we do not create the customer in a PSA).</p>
       <h2>2026-08-26</h2>
-      <p>GET /tenants/{id}/agreements. OpenAPI 0.64.0. Current spec is 0.94.0.</p>
+      <p>GET /tenants/{id}/agreements. OpenAPI 0.64.0. Current spec is 0.101.0.</p>
       <p>Public ScalePad category is Customer Success.</p>
       <p>Roadmap votes are <a href="https://github.com/BitLync-Inc/bitlync-site/issues?q=is%3Aissue+label%3Aroadmap">GitHub issues labeled roadmap</a> on BitLync-Inc/bitlync-site.</p>
     </div>
