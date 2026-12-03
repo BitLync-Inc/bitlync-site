@@ -3099,23 +3099,6 @@
         "title": "RoutingConfigBody",
         "type": "object"
       },
-      "SandboxResetBody": {
-        "properties": {
-          "tenant_id": {
-            "description": "Sandbox tenant to re-seed.",
-            "examples": [
-              "sandbox-mainstreet"
-            ],
-            "title": "Tenant Id",
-            "type": "string"
-          }
-        },
-        "required": [
-          "tenant_id"
-        ],
-        "title": "SandboxResetBody",
-        "type": "object"
-      },
       "Snooze": {
         "properties": {
           "alert_type_id": {
@@ -4282,7 +4265,7 @@
     }
   },
   "info": {
-    "description": "Canonical read + act surface over the connected MSP stack. Writes are real; test them in the sandbox. Every write takes an idempotency_key (replay never duplicates). Fan-out writes return an explicit per-target envelope \u2014 partial is a first-class outcome. Every tenant-scoped response carries a top-level `sandbox` boolean: true means the tenant's connected stack is simulated (fixture-backed sandbox), false means production \u2014 simulated data is never mistakable for real.\n\n**Grant keys** (connect UI, MSP permissions, this contract): `psa.company.read`, `psa.company.update`, `psa.company.field.create`, `psa.company.events`, `psa.contact.read`, `psa.contact.create`, `psa.ticket.read`, `psa.ticket.create`, `psa.ticket.update`, `psa.ticket.events`, `psa.time.write`, `psa.agreement.read`, `psa.agreement.line.write`, `psa.project.read`, `psa.project.write`, `psa.project.create`, `psa.opportunity.write`, `psa.config.read`, `psa.config.write`, `rmm.device.read`, `rmm.device.events`, `rmm.device.write`, `docs.document.read`, `docs.document.write`, plus existing `commerce` read/write. `never.delete`, `never.setup_tables`, `psa.company.create` and `psa.agreement.create` always refuse: vendors never create PSA companies, agreements or billing lines; `psa.agreement.line.write` only updates quantities on existing PSA lines the vendor matched (via the mapping API). A write without the grant returns `grant_missing` with `needed`, one English sentence, and `doc_url`. Leftover `psa_company_update_refused` means the grant is present and policy still refused.\n\n**Escape hatch:** Canonical first. Every canonical object includes `vendor: {connector, native_id, native}` on reads (`native` is the raw vendor object; `.raw` is the same payload). `.raw` and `vendor.native` are read-only extra fields. Writes accept optional `vendor_native` after the write grant on tickets and on `POST /companies/write` (company custom fields; grant `psa.company.update`, default off). We do not guarantee every native field.\n\n**Developer docs:** [Quickstart](/docs/quickstart) \u00b7 [Billing](/docs/billing) \u00b7 [Alerts](/docs/alerts) \u00b7 [Object dictionary](/docs/object-dictionary) \u00b7 [What we write](/docs/object-dictionary#what-we-write) \u00b7 [Error codes](/docs/errors) \u00b7 Try it out below (paste your sandbox API key into Authorize).",
+    "description": "Canonical read + act surface over the connected MSP stack. Writes are real; test them in the sandbox. Every write takes an idempotency_key (replay never duplicates). Fan-out writes return an explicit per-target envelope \u2014 partial is a first-class outcome. Every tenant-scoped response carries a top-level `sandbox` boolean: true means the tenant's connected stack is simulated (fixture-backed sandbox), false means production \u2014 simulated data is never mistakable for real.\n\n**Grant keys** (connect UI, MSP permissions, this contract): `psa.company.read`, `psa.company.update`, `psa.company.field.create`, `psa.company.events`, `psa.contact.read`, `psa.contact.create`, `psa.ticket.read`, `psa.ticket.create`, `psa.ticket.update`, `psa.ticket.events`, `psa.time.write`, `psa.agreement.read`, `psa.agreement.line.write`, `psa.project.read`, `psa.project.write`, `psa.project.create`, `psa.opportunity.write`, `psa.config.read`, `psa.config.write`, `rmm.device.read`, `rmm.device.events`, `rmm.device.write`, `docs.document.read`, `docs.document.write`, plus existing `commerce` read/write. `never.delete`, `never.setup_tables`, `psa.company.create` and `psa.agreement.create` always refuse: vendors never create PSA companies, agreements or billing lines; `psa.agreement.line.write` only updates quantities on existing PSA lines the vendor matched (via the mapping API). A write without the grant returns `grant_missing` with `needed`, one English sentence, and `doc_url`. Leftover `psa_company_update_refused` means the grant is present and policy still refused.\n\n**Escape hatch:** Canonical first. Every canonical object includes `vendor: {connector, native_id, native}` on reads (`native` is the raw vendor object; `.raw` is the same payload). `.raw` and `vendor.native` are read-only extra fields. Writes accept optional `vendor_native` after the write grant on tickets and on `POST /companies/write` (company custom fields; grant `psa.company.update`, default off). We do not guarantee every native field.\n\n**Developer docs:** [Quickstart](/docs/quickstart) \u00b7 [Billing](/docs/billing) \u00b7 [Alerts](/docs/alerts) \u00b7 [Object dictionary](/docs/object-dictionary) \u00b7 [What we write](/docs/object-dictionary#what-we-write) \u00b7 [Error codes](/docs/errors) \u00b7 Try it out below (paste your API key into Authorize).",
     "title": "Bitlync API",
     "version": "0.101.0",
     "x-error-catalog": "/docs/errors",
@@ -6003,148 +5986,6 @@
           }
         ],
         "summary": "Set Experience Config",
-        "tags": [
-          "Platform"
-        ]
-      }
-    },
-    "/sandbox/reset": {
-      "post": {
-        "description": "Re-seed one sandbox tenant: refresh synced reads, clear its audit\ntrail, and record a single sandbox_reset entry as the new first\nevent. Refuses production tenants (422). Disabled on the public\ndemo host (sandbox_reset_disabled, 403) so the published demo key\ncannot empty the demo tenant. When BITLYNC_SANDBOX_RESET_TOKEN is\nset, require X-Bitlync-Sandbox-Reset-Token. Rate-limited to 1 per\n15 minutes per key.",
-        "operationId": "reset_sandbox_sandbox_reset_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "example": {
-                "tenant_id": "sandbox-mainstreet"
-              },
-              "schema": {
-                "$ref": "#/components/schemas/SandboxResetBody"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "title": "Response Reset Sandbox Sandbox Reset Post",
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
-          },
-          "410": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          },
-          "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
-          },
-          "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
-          },
-          "501": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
-          },
-          "502": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
-          }
-        },
-        "security": [
-          {
-            "APIKeyHeader": []
-          }
-        ],
-        "summary": "Reset Sandbox",
         "tags": [
           "Platform"
         ]
@@ -16073,8 +15914,8 @@
   },
   "servers": [
     {
-      "description": "Sandbox (fixture-backed demo). Not production MSPs. Fixture data only.",
-      "url": "https://bitlync-sandbox-demo.onrender.com"
+      "description": "Bitlync API.",
+      "url": "https://app.bitlync.com"
     }
   ],
   "tags": [
@@ -16107,7 +15948,7 @@
       "name": "Assistant"
     },
     {
-      "description": "Audit trail, usage metering, routing config, and sandbox utilities.",
+      "description": "Audit trail, usage metering, routing config.",
       "name": "Platform"
     },
     {
