@@ -2600,7 +2600,7 @@ dry_run ticket create is REST-only.</pre>
       <h2>2026-10-15</h2>
       <p>SuperOps billing-line writes were removed. Bitlync never creates companies, agreements, or billing lines in an MSP’s PSA. Billing writes only update the quantity on a line the MSP matched on an existing agreement. Ending a line is refused. To stop billing, vendors send quantity 0.</p>
       <h2>2026-10-12</h2>
-      <p>SuperOps joins the list as one connection that covers both PSA and RMM. Tickets read and write, companies and agreements read, and a contract-link value write on one existing client custom field.</p>
+      <p>SuperOps joins the list as one connection that covers both PSA and RMM. Tickets read and write, companies and agreements read, and a contract-link value write on one existing client custom field. The live SuperOps write is gated and in staged rollout.</p>
       <p>MSP Connect is branded as your product, with a background pattern, solid color, or image. Five steps: Choose, Connect, Configure, Map companies, Done. One “Powered by Bitlync” footer on every step.</p>
       <h2>2026-10-12</h2>
       <p>SDK 2.0.0 (breaking): the generated Python and TypeScript clients now return typed response models where the spec declares one (for example TicketList) instead of plain dicts. Read attributes (listed.sandbox) or call .to_dict().</p>
