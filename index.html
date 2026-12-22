@@ -1251,7 +1251,7 @@ body.docs footer{border-top-color:var(--dline);color:var(--dmute)}
 .sx-dtag img{width:14px;height:14px;object-fit:contain}.sx-dtag.ok{background:#E4F2F0;color:#0C6B70}.sx-dtag.wait{background:#FDEBD8;color:#A85413}.sx-dtag.lost{background:#F1F0EC;color:#6B6E75}
 .sx-quotes2{display:grid;grid-template-columns:1fr 1fr;gap:56px}.sx-quotes2 blockquote{margin:0;border-left:3px solid #F2994A;padding-left:22px}.sx-quotes2 blockquote+blockquote{border-color:#7C6CF2}
 .sx-quotes2 p{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.2;margin:0 0 12px}.sx-quotes2 cite{font-style:normal;font-size:13px;color:#6B6E75}
-.sx-logos{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.sx-logos{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
 .sx-lt{background:#fff;border:1px solid #E6E7EA;border-radius:14px;padding:22px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .sx-lt img{height:40px;width:auto;max-width:100px;object-fit:contain}.sx-lt b{font-size:14px}.sx-lt small{font-size:11.5px;color:#6B6E75}
 /* support */
@@ -1407,6 +1407,7 @@ v3 tr.dev td.pk .u,#v3 tr.usr td.pk .u{color:inherit;font-weight:500}
           <a href="#integrations/connectwise"><img src="logos/connectwise.png" alt="" width="20" height="20">ConnectWise</a>
           <a href="#integrations/halo"><img src="logos/halopsa.png" alt="" width="20" height="20">HaloPSA</a>
           <a href="#integrations/superops"><img src="logos/superops.png" alt="" width="20" height="20">SuperOps</a>
+          <a href="#integrations/syncro"><img src="logos/syncro.png" alt="" width="20" height="20">Syncro</a>
           <a href="#integrations/ninjaone"><img src="logos/ninjaone.png" alt="" width="20" height="20">NinjaOne</a>
           <a href="#integrations/scalepad"><img src="logos/scalepad.png" alt="" width="20" height="20">ScalePad</a>
           <a href="#integrations/pax8"><img src="logos/pax8.png" alt="" width="20" height="20">Pax8</a>
@@ -1414,6 +1415,7 @@ v3 tr.dev td.pk .u,#v3 tr.usr td.pk .u{color:inherit;font-weight:500}
           <a href="#integrations/connectwise"><img src="logos/connectwise.png" alt="" width="20" height="20">ConnectWise</a>
           <a href="#integrations/halo"><img src="logos/halopsa.png" alt="" width="20" height="20">HaloPSA</a>
           <a href="#integrations/superops"><img src="logos/superops.png" alt="" width="20" height="20">SuperOps</a>
+          <a href="#integrations/syncro"><img src="logos/syncro.png" alt="" width="20" height="20">Syncro</a>
           <a href="#integrations/ninjaone"><img src="logos/ninjaone.png" alt="" width="20" height="20">NinjaOne</a>
           <a href="#integrations/scalepad"><img src="logos/scalepad.png" alt="" width="20" height="20">ScalePad</a>
           <a href="#integrations/pax8"><img src="logos/pax8.png" alt="" width="20" height="20">Pax8</a>
@@ -1695,6 +1697,15 @@ v3 tr.dev td.pk .u,#v3 tr.usr td.pk .u{color:inherit;font-weight:500}
             <li><span class="obj-t">Agreement</span><span class="pills"><span class="pill read">Read</span></span></li>
           </ul>
         </a>
+        <a class="cell logo-cell" href="#integrations/syncro" data-connector="syncro" aria-expanded="false"><img src="logos/syncro.png" alt=""><b>Syncro</b><span class="cat">PSA &amp; RMM</span>
+          <ul class="objs">
+            <li><span class="obj-t">Ticket</span><span class="pills"><span class="pill read">Read</span><span class="pill write">Write</span></span></li>
+            <li><span class="obj-t">Billing line item</span><span class="pills"><span class="pill read">Read</span><span class="pill write">Write</span></span></li>
+            <li><span class="obj-t">Agreement</span><span class="pills"><span class="pill read">Read</span></span></li>
+            <li><span class="obj-t">Company</span><span class="pills"><span class="pill read">Read</span></span></li>
+            <li><span class="obj-t">Company custom fields</span><span class="pills"><span class="pill write">Write</span></span></li>
+          </ul>
+        </a>
         <a class="cell logo-cell" href="#integrations/ninjaone" data-connector="ninjaone" aria-expanded="false"><img src="logos/ninjaone.png" alt=""><b>NinjaOne</b><span class="cat">RMM</span>
           <ul class="objs">
             <li><span class="obj-t">Device</span><span class="pills"><span class="pill read">Read</span></span></li>
@@ -1752,7 +1763,7 @@ v3 tr.dev td.pk .u,#v3 tr.usr td.pk .u{color:inherit;font-weight:500}
 </div>
 
 <div class="page" id="page-solutions-sales">
-<section class="pad sx-shero"><div class="wrap"><p class="kicker">Solutions / Go to market</p><div class="sx-sh-grid"><h1>Integrations grow revenue.</h1><p class="sub">Integrations weigh heavily in the buying decision. Often the first thing an MSP asks is whether you work with their stack.</p></div><div class="sx-board"><div class="sx-board-h"><span class="hx-a">A</span><b>Acme Security</b><span>Pipeline</span><small>Simulated data</small></div><div class="sx-cols"><div class="sx-col"><p>Discovery <small>2</small></p><div class="sx-deal"><b>Northwind IT Partners</b><span>$18,400</span><span class="sx-dtag wait">Waiting on integration</span></div><div class="sx-deal"><b>Cedar Ridge MSP</b><span>$9,750</span></div></div><div class="sx-col"><p>Solutioning <small>2</small></p><div class="sx-deal"><b>Harbor Managed Services</b><span>$42,000</span><span class="sx-dtag wait">Waiting on integration</span></div><div class="sx-deal"><b>Summit Desk Ops</b><span>$31,150</span><span class="sx-dtag ok"><img src='logos/connectwise.png?v=4' alt=''>ConnectWise connected</span></div></div><div class="sx-col"><p>Proposal <small>2</small></p><div class="sx-deal"><b>Lakeview IT Group</b><span>$56,800</span><span class="sx-dtag ok"><img src='logos/halopsa.png?v=4' alt=''>Halo connected</span></div><div class="sx-deal"><b>Brightline MSP</b><span>$38,900</span></div></div><div class="sx-col"><p>Closed <small>2</small></p><div class="sx-deal"><b>Blue Spruce IT</b><span>$64,200</span><span class="sx-dtag ok"><img src='logos/superops.png?v=4' alt=''>SuperOps connected</span></div><div class="sx-deal"><b>Pinecone Networks</b><span>$19,800</span><span class="sx-dtag lost">Closed lost, no integration</span></div></div></div></div></div></section><section class="pad sx-sec"><div class="wrap"><div class="sx-tgrid c2"><div class="sx-t"><span class="vtag">Pain today</span><h3>No integration, no deal.</h3><p>If you do not integrate with their stack, the deal stalls. Selling a roadmap will not close it.</p></div><div class="sx-t"><span class="vtag">Reduced churn</span><h3>Connected customers stay</h3><p>Once you connect to their stack, leaving becomes a project.</p></div></div></div></section><section class="pad sx-sec"><div class="wrap sx-quotes2"><blockquote><p>“Ease of use and integrations/partner ecosystem ranked as the top two purchasing considerations, while features and price tied for third.”</p><cite>Syncro, 2024 MSP Tech Stack Report</cite></blockquote><blockquote><p>“82% of buyers say it is important for the software they buy to integrate with tools they already have.”</p><cite>G2, 2023 Software Buyer Behavior Report. 1,704 buyers.</cite></blockquote></div></section><section class="pad sx-sec"><div class="wrap"><div class="sx-head"><span class="vtag">Connectors</span><h2>See what you can say yes to.</h2><p class="sub">See the products you can say yes to.</p></div><div class="sx-logos"><div class="sx-lt"><img src="logos/connectwise.png?v=4" alt="ConnectWise logo"><b>ConnectWise</b><small>PSA</small></div><div class="sx-lt"><img src="logos/halopsa.png?v=4" alt="HaloPSA logo"><b>HaloPSA</b><small>PSA</small></div><div class="sx-lt"><img src="logos/superops.png?v=4" alt="SuperOps logo"><b>SuperOps</b><small>PSA &amp; RMM</small></div><div class="sx-lt"><img src="logos/ninjaone.png?v=4" alt="NinjaOne logo"><b>NinjaOne</b><small>RMM</small></div><div class="sx-lt"><img src="logos/scalepad.png?v=4" alt="ScalePad logo"><b>ScalePad</b><small>Customer Success</small></div><div class="sx-lt"><img src="logos/pax8_solid.png?v=4" alt="Pax8 logo"><b>Pax8</b><small>Commerce</small></div><div class="sx-lt"><img src="logos/hudu.png?v=4" alt="Hudu logo"><b>Hudu</b><small>Documentation</small></div></div></div></section><section class="pad"><div class="wrap center"><div class="btn-row" style="justify-content:center"><a class="btn" href="#partners">Talk to us</a></div></div></section>
+<section class="pad sx-shero"><div class="wrap"><p class="kicker">Solutions / Go to market</p><div class="sx-sh-grid"><h1>Integrations grow revenue.</h1><p class="sub">Integrations weigh heavily in the buying decision. Often the first thing an MSP asks is whether you work with their stack.</p></div><div class="sx-board"><div class="sx-board-h"><span class="hx-a">A</span><b>Acme Security</b><span>Pipeline</span><small>Simulated data</small></div><div class="sx-cols"><div class="sx-col"><p>Discovery <small>2</small></p><div class="sx-deal"><b>Northwind IT Partners</b><span>$18,400</span><span class="sx-dtag wait">Waiting on integration</span></div><div class="sx-deal"><b>Cedar Ridge MSP</b><span>$9,750</span></div></div><div class="sx-col"><p>Solutioning <small>2</small></p><div class="sx-deal"><b>Harbor Managed Services</b><span>$42,000</span><span class="sx-dtag wait">Waiting on integration</span></div><div class="sx-deal"><b>Summit Desk Ops</b><span>$31,150</span><span class="sx-dtag ok"><img src='logos/connectwise.png?v=4' alt=''>ConnectWise connected</span></div></div><div class="sx-col"><p>Proposal <small>2</small></p><div class="sx-deal"><b>Lakeview IT Group</b><span>$56,800</span><span class="sx-dtag ok"><img src='logos/halopsa.png?v=4' alt=''>Halo connected</span></div><div class="sx-deal"><b>Brightline MSP</b><span>$38,900</span></div></div><div class="sx-col"><p>Closed <small>2</small></p><div class="sx-deal"><b>Blue Spruce IT</b><span>$64,200</span><span class="sx-dtag ok"><img src='logos/superops.png?v=4' alt=''>SuperOps connected</span></div><div class="sx-deal"><b>Pinecone Networks</b><span>$19,800</span><span class="sx-dtag lost">Closed lost, no integration</span></div></div></div></div></div></section><section class="pad sx-sec"><div class="wrap"><div class="sx-tgrid c2"><div class="sx-t"><span class="vtag">Pain today</span><h3>No integration, no deal.</h3><p>If you do not integrate with their stack, the deal stalls. Selling a roadmap will not close it.</p></div><div class="sx-t"><span class="vtag">Reduced churn</span><h3>Connected customers stay</h3><p>Once you connect to their stack, leaving becomes a project.</p></div></div></div></section><section class="pad sx-sec"><div class="wrap sx-quotes2"><blockquote><p>“Ease of use and integrations/partner ecosystem ranked as the top two purchasing considerations, while features and price tied for third.”</p><cite>Syncro, 2024 MSP Tech Stack Report</cite></blockquote><blockquote><p>“82% of buyers say it is important for the software they buy to integrate with tools they already have.”</p><cite>G2, 2023 Software Buyer Behavior Report. 1,704 buyers.</cite></blockquote></div></section><section class="pad sx-sec"><div class="wrap"><div class="sx-head"><span class="vtag">Connectors</span><h2>See what you can say yes to.</h2><p class="sub">See the products you can say yes to.</p></div><div class="sx-logos"><div class="sx-lt"><img src="logos/connectwise.png?v=4" alt="ConnectWise logo"><b>ConnectWise</b><small>PSA</small></div><div class="sx-lt"><img src="logos/halopsa.png?v=4" alt="HaloPSA logo"><b>HaloPSA</b><small>PSA</small></div><div class="sx-lt"><img src="logos/superops.png?v=4" alt="SuperOps logo"><b>SuperOps</b><small>PSA &amp; RMM</small></div><div class="sx-lt"><img src="logos/syncro.png" alt="Syncro logo"><b>Syncro</b><small>PSA &amp; RMM</small></div><div class="sx-lt"><img src="logos/ninjaone.png?v=4" alt="NinjaOne logo"><b>NinjaOne</b><small>RMM</small></div><div class="sx-lt"><img src="logos/scalepad.png?v=4" alt="ScalePad logo"><b>ScalePad</b><small>Customer Success</small></div><div class="sx-lt"><img src="logos/pax8_solid.png?v=4" alt="Pax8 logo"><b>Pax8</b><small>Commerce</small></div><div class="sx-lt"><img src="logos/hudu.png?v=4" alt="Hudu logo"><b>Hudu</b><small>Documentation</small></div></div></div></section><section class="pad"><div class="wrap center"><div class="btn-row" style="justify-content:center"><a class="btn" href="#partners">Talk to us</a></div></div></section>
 </div>
 
 <div class="page" id="page-solutions-customer-success">
@@ -2418,7 +2429,7 @@ dry_run ticket create is REST-only.</pre>
     </table>
   </div>
   <p class="note">Every connector here is Sandbox.</p>
-  <p class="note">Syncro is shown here as a staged draft. Syncro is not yet offered as a connection.</p>
+  <p class="note">Syncro is shown here as a staged draft. Syncro is not yet offered as a live connection.</p>
 </div>
 <div class="dpanel" id="d-docs-reference">
   <div class="docs-hero">
@@ -2687,7 +2698,7 @@ dry_run ticket create is REST-only.</pre>
   var nav=document.getElementById('mainNav');
   var menuBtn=document.getElementById('menuBtn');
 
-  var connectors=['connectwise','halo','superops','ninjaone','scalepad','pax8','hudu'];
+  var connectors=['connectwise','halo','superops','syncro','ninjaone','scalepad','pax8','hudu'];
 
   function parse(h){
     h=(h||'').replace('#','');
