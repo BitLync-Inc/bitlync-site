@@ -1862,24 +1862,24 @@ v3 tr.dev td.pk .u,#v3 tr.usr td.pk .u{color:inherit;font-weight:500}
   </section>
   <section class="pad band" id="vendor-access">
     <div class="wrap">
-      <div class="center msp-rise" style="margin-bottom:26px"><p class="kicker">Vendor access</p><h2>Connect vendors without sharing your key.</h2><p class="sub">A vendor gets access to your stack through Bitlync when you connect it.</p></div>
+      <div class="center msp-rise" style="margin-bottom:26px"><p class="kicker">Vendor access</p><h2>Connect vendors without sharing your key.</h2><p class="sub">Connect each vendor yourself to give it access to your stack. It starts with default read and write permissions, and your admin can change them later in Settings under Access.</p></div>
       <div class="grid g2 msp-rise lag">
         <div class="card small"><h3>Vendors never see or hold your PSA key.</h3><p class="quiet" style="margin:0;font-size:14px">You enter your key on Bitlync's Connect page. When you finish connecting, Bitlync tells the vendor which permissions it has, without sending the key.</p><div class="ui"><div class="uh"><span>What the vendor receives</span><span>Example</span></div><div class="ub">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:5px 0;font-size:12.5px"><span>Connection details</span><span class="chip">Sent</span></div>
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:5px 0;font-size:12.5px"><span>Vendor permissions</span><span class="chip">Sent</span></div>
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:5px 0;font-size:12.5px"><span>Your PSA key</span><span class="chip">Not sent</span></div>
         </div></div></div>
-        <div class="card small"><h3>Set permissions for each vendor.</h3><p class="quiet" style="margin:0;font-size:14px">A new connection starts with default read and write permissions, which you can change later in Settings under Access. Through Bitlync, vendors cannot delete records or change setup tables.</p><div class="ui"><div class="uh"><span>Settings · Access</span><span>Example</span></div><div class="ub">
+        <div class="card small"><h3>Set permissions for each vendor.</h3><p class="quiet" style="margin:0;font-size:14px">Vendors can read, create and update the records their permissions allow. Turning on the optional Contract Link permission also lets a vendor add that one field.</p><div class="ui"><div class="uh"><span>Settings · Access</span><span>Example</span></div><div class="ub">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:5px 0;font-size:12.5px"><span>Read tickets</span><span class="chip">On by default</span></div>
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:5px 0;font-size:12.5px"><span>Create contacts</span><span class="chip">Off by default</span></div>
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:5px 0;font-size:12.5px"><span>Delete records</span><span class="chip">Not allowed</span></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:5px 0;font-size:12.5px"><span>Add Contract Link field</span><span class="chip">Off by default</span></div>
         </div></div></div>
-        <div class="card small"><h3>Review billing changes by vendor.</h3><p class="quiet" style="margin:0;font-size:14px">Filter Activity by vendor to see billing changes and alert deliveries, with the time and result of each.</p><div class="ui"><div class="uh"><span>Activity</span><span>Example</span></div><div class="ub">
+        <div class="card small"><h3>Review billing changes by vendor.</h3><p class="quiet" style="margin:0;font-size:14px">Filter Activity by vendor to see billing changes and alert deliveries from the last 7 days, with the time and result of each.</p><div class="ui"><div class="uh"><span>Activity</span><span>Example</span></div><div class="ub">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:5px 0;font-size:12.5px"><span>Vendor A · 12 → 14 users</span><span class="chip on">Written</span></div>
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:5px 0;font-size:12.5px"><span>Vendor B · 8 → 9 devices</span><span class="chip on">Written</span></div>
           <p class="dig-note">Example data</p>
         </div></div></div>
-        <div class="card small"><h3>Disconnect one vendor.</h3><p class="quiet" style="margin:0;font-size:14px">In Connections, an admin selects Disconnect next to the vendor and confirms with Revoke now. Access for that connection ends immediately. Other vendors keep their access.</p><div class="ui"><div class="uh"><span>Connections</span><span>Example</span></div><div class="ub">
+        <div class="card small"><h3>Disconnect one vendor.</h3><p class="quiet" style="margin:0;font-size:14px">In Connections, your admin selects Disconnect next to a vendor and confirms with Revoke now. Access for that connection ends immediately.</p><div class="ui"><div class="uh"><span>Connections</span><span>Example</span></div><div class="ub">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:5px 0;font-size:12.5px"><span>Vendor A</span><span class="chip">Disconnect</span></div>
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:5px 0;font-size:12.5px"><span>Vendor B</span><span class="chip">Disconnect</span></div>
         </div></div></div>
