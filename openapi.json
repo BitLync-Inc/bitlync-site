@@ -1922,7 +1922,7 @@
                 "type": "null"
               }
             ],
-            "description": "Existing project id, for stacks that write back to a project. CW/Halo mint a project ticket and ignore this.",
+            "description": "Existing project id, for stacks that write back onto a project. ConnectWise ignores this; live ConnectWise PROJECT apply is unimplemented, and a live ConnectWise write posts a service ticket. Halo ignores this; Halo PROJECT write-back posts a ticket with a project-class ticket type.",
             "title": "Project Source Id"
           },
           "status": {
@@ -3056,7 +3056,7 @@
                 "type": "null"
               }
             ],
-            "description": "Existing project id, for stacks that write back to a project. CW/Halo mint a project ticket and ignore this.",
+            "description": "Existing project id, for stacks that write back onto a project. ConnectWise ignores this; live ConnectWise PROJECT apply is unimplemented, and a live ConnectWise write posts a service ticket. Halo ignores this; Halo PROJECT write-back posts a ticket with a project-class ticket type.",
             "title": "Project Source Id"
           },
           "severity": {
