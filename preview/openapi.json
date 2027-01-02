@@ -6,6 +6,7 @@
         "properties": {
           "billing_cycle": {
             "default": "unknown",
+            "description": "Normalized billing cycle; unknown when the PSA does not say.",
             "title": "Billing Cycle",
             "type": "string"
           },
@@ -19,6 +20,7 @@
               }
             ],
             "default": null,
+            "description": "Company (customer) name in the source system. Null when the vendor does not return it.",
             "title": "Company Name"
           },
           "company_source_id": {
@@ -31,6 +33,7 @@
               }
             ],
             "default": null,
+            "description": "The company's id in the source system.",
             "title": "Company Source Id"
           },
           "end_date": {
@@ -43,9 +46,11 @@
               }
             ],
             "default": null,
+            "description": "Agreement end date. Null when open-ended.",
             "title": "End Date"
           },
           "lines": {
+            "description": "Billing lines on the agreement. Empty when the PSA has no lines.",
             "items": {
               "$ref": "#/components/schemas/AgreementLine"
             },
@@ -62,9 +67,11 @@
               }
             ],
             "default": null,
+            "description": "Monthly recurring amount, only when the PSA states it. Never summed from lines.",
             "title": "Monthly Recurring Revenue"
           },
           "name": {
+            "description": "Agreement, contract or recurring invoice name.",
             "title": "Name",
             "type": "string"
           },
@@ -75,10 +82,12 @@
             "type": "object"
           },
           "source": {
+            "description": "Connector the record came from, for example connectwise or halopsa.",
             "title": "Source",
             "type": "string"
           },
           "source_id": {
+            "description": "The record's id in the source system.",
             "title": "Source Id",
             "type": "string"
           },
@@ -92,10 +101,12 @@
               }
             ],
             "default": null,
+            "description": "Agreement start date (ISO 8601).",
             "title": "Start Date"
           },
           "status": {
             "default": "unknown",
+            "description": "Normalized agreement status; unknown when the PSA value is not mapped.",
             "title": "Status",
             "type": "string"
           },
@@ -109,6 +120,7 @@
               }
             ],
             "default": null,
+            "description": "When Bitlync last read this record from the source system (ISO 8601, UTC).",
             "title": "Synced At"
           },
           "vendor": {
@@ -120,7 +132,8 @@
                 "type": "null"
               }
             ],
-            "default": null
+            "default": null,
+            "description": "Read-only vendor envelope: connector, native id and the raw vendor object."
           }
         },
         "required": [
@@ -135,6 +148,7 @@
         "additionalProperties": false,
         "properties": {
           "agreement_source_id": {
+            "description": "Id of the agreement this line belongs to.",
             "title": "Agreement Source Id",
             "type": "string"
           },
@@ -148,6 +162,7 @@
               }
             ],
             "default": null,
+            "description": "When the line ends. Null when open-ended.",
             "title": "Effective End"
           },
           "effective_start": {
@@ -160,6 +175,7 @@
               }
             ],
             "default": null,
+            "description": "When the line starts (ISO 8601).",
             "title": "Effective Start"
           },
           "product_name": {
@@ -172,6 +188,7 @@
               }
             ],
             "default": null,
+            "description": "Product or service name on the line.",
             "title": "Product Name"
           },
           "product_source_id": {
@@ -184,6 +201,7 @@
               }
             ],
             "default": null,
+            "description": "The product's id in the source system.",
             "title": "Product Source Id"
           },
           "quantity": {
@@ -196,6 +214,7 @@
               }
             ],
             "default": null,
+            "description": "Billed quantity. Null when the PSA does not provide it (never assumed zero).",
             "title": "Quantity"
           },
           "raw": {
@@ -205,10 +224,12 @@
             "type": "object"
           },
           "source": {
+            "description": "Connector the record came from, for example connectwise or halopsa.",
             "title": "Source",
             "type": "string"
           },
           "source_id": {
+            "description": "The record's id in the source system.",
             "title": "Source Id",
             "type": "string"
           },
@@ -222,6 +243,7 @@
               }
             ],
             "default": null,
+            "description": "When Bitlync last read this record from the source system (ISO 8601, UTC).",
             "title": "Synced At"
           },
           "unit_cost": {
@@ -234,6 +256,7 @@
               }
             ],
             "default": null,
+            "description": "Cost per unit, in the agreement's currency.",
             "title": "Unit Cost"
           },
           "unit_price": {
@@ -246,6 +269,7 @@
               }
             ],
             "default": null,
+            "description": "Price per unit, in the agreement's currency.",
             "title": "Unit Price"
           },
           "vendor": {
@@ -257,7 +281,8 @@
                 "type": "null"
               }
             ],
-            "default": null
+            "default": null,
+            "description": "Read-only vendor envelope: connector, native id and the raw vendor object."
           }
         },
         "required": [
@@ -272,6 +297,7 @@
         "additionalProperties": false,
         "properties": {
           "agreements": {
+            "description": "One page of agreements.",
             "items": {
               "$ref": "#/components/schemas/Agreement"
             },
@@ -288,6 +314,7 @@
               }
             ],
             "default": null,
+            "description": "When the stored copy was last synced. Null when never synced.",
             "title": "Last Synced At"
           },
           "next_cursor": {
@@ -300,9 +327,11 @@
               }
             ],
             "default": null,
+            "description": "Pass as `cursor` to get the next page. Null on the last page.",
             "title": "Next Cursor"
           },
           "sandbox": {
+            "description": "True when the tenant's stack is simulated; false for production.",
             "title": "Sandbox",
             "type": "boolean"
           },
@@ -316,6 +345,7 @@
               }
             ],
             "default": null,
+            "description": "store (synced copy) or live (read from the vendor now).",
             "title": "Served From"
           }
         },
@@ -1614,9 +1644,11 @@
               }
             ],
             "default": null,
+            "description": "Short company code where the PSA has one. Null otherwise.",
             "title": "Identifier"
           },
           "name": {
+            "description": "Company name as stored in the PSA.",
             "title": "Name",
             "type": "string"
           },
@@ -1627,10 +1659,12 @@
             "type": "object"
           },
           "source": {
+            "description": "Connector the record came from, for example connectwise or halopsa.",
             "title": "Source",
             "type": "string"
           },
           "source_id": {
+            "description": "The record's id in the source system.",
             "title": "Source Id",
             "type": "string"
           },
@@ -1644,6 +1678,7 @@
               }
             ],
             "default": null,
+            "description": "When Bitlync last read this record from the source system (ISO 8601, UTC).",
             "title": "Synced At"
           },
           "vendor": {
@@ -1655,7 +1690,8 @@
                 "type": "null"
               }
             ],
-            "default": null
+            "default": null,
+            "description": "Read-only vendor envelope: connector, native id and the raw vendor object."
           }
         },
         "required": [
@@ -2066,6 +2102,7 @@
               }
             ],
             "default": null,
+            "description": "Company (customer) name in the source system. Null when the vendor does not return it.",
             "title": "Company Name"
           },
           "company_source_id": {
@@ -2078,19 +2115,23 @@
               }
             ],
             "default": null,
+            "description": "The company's id in the source system.",
             "title": "Company Source Id"
           },
           "hostname": {
+            "description": "Device host name as the RMM reports it.",
             "title": "Hostname",
             "type": "string"
           },
           "needs_attention": {
             "default": false,
+            "description": "True when the device is offline or has a real patch or alert backlog.",
             "title": "Needs Attention",
             "type": "boolean"
           },
           "online": {
             "default": true,
+            "description": "Whether the RMM last saw the device online.",
             "title": "Online",
             "type": "boolean"
           },
@@ -2104,10 +2145,12 @@
               }
             ],
             "default": null,
+            "description": "Operating system as reported by the RMM.",
             "title": "Os"
           },
           "patches_pending": {
             "default": 0,
+            "description": "Number of patches the RMM reports as pending.",
             "title": "Patches Pending",
             "type": "integer"
           },
@@ -2118,10 +2161,12 @@
             "type": "object"
           },
           "source": {
+            "description": "Connector the record came from, for example connectwise or halopsa.",
             "title": "Source",
             "type": "string"
           },
           "source_id": {
+            "description": "The record's id in the source system.",
             "title": "Source Id",
             "type": "string"
           },
@@ -2135,6 +2180,7 @@
               }
             ],
             "default": null,
+            "description": "When Bitlync last read this record from the source system (ISO 8601, UTC).",
             "title": "Synced At"
           },
           "vendor": {
@@ -2146,7 +2192,8 @@
                 "type": "null"
               }
             ],
-            "default": null
+            "default": null,
+            "description": "Read-only vendor envelope: connector, native id and the raw vendor object."
           }
         },
         "required": [
@@ -2161,6 +2208,7 @@
         "additionalProperties": false,
         "properties": {
           "devices": {
+            "description": "One page of devices.",
             "items": {
               "$ref": "#/components/schemas/Device"
             },
@@ -2177,6 +2225,7 @@
               }
             ],
             "default": null,
+            "description": "When the stored copy was last synced. Null when never synced.",
             "title": "Last Synced At"
           },
           "next_cursor": {
@@ -2189,9 +2238,11 @@
               }
             ],
             "default": null,
+            "description": "Pass as `cursor` to get the next page. Null on the last page.",
             "title": "Next Cursor"
           },
           "sandbox": {
+            "description": "True when the tenant's stack is simulated; false for production.",
             "title": "Sandbox",
             "type": "boolean"
           },
@@ -2205,6 +2256,7 @@
               }
             ],
             "default": null,
+            "description": "store (synced copy) or live (read from the vendor now).",
             "title": "Served From"
           }
         },
@@ -2273,6 +2325,7 @@
             "title": "Allowed"
           },
           "code": {
+            "description": "Stable machine-readable error code.",
             "title": "Code",
             "type": "string"
           },
@@ -2304,10 +2357,12 @@
             "title": "Details"
           },
           "doc_url": {
+            "description": "Documentation link for this code.",
             "title": "Doc Url",
             "type": "string"
           },
           "message": {
+            "description": "Plain-language explanation.",
             "title": "Message",
             "type": "string"
           },
@@ -2347,6 +2402,7 @@
               }
             ],
             "default": null,
+            "description": "Who or what made the change, when known.",
             "title": "Actor"
           },
           "canonical_company_id": {
@@ -2359,6 +2415,7 @@
               }
             ],
             "default": null,
+            "description": "Bitlync id of the company.",
             "title": "Canonical Company Id"
           },
           "canonical_device_id": {
@@ -2371,6 +2428,7 @@
               }
             ],
             "default": null,
+            "description": "Bitlync id of the device.",
             "title": "Canonical Device Id"
           },
           "canonical_ticket_id": {
@@ -2383,6 +2441,7 @@
               }
             ],
             "default": null,
+            "description": "Bitlync id of the ticket.",
             "title": "Canonical Ticket Id"
           },
           "connection_id": {
@@ -2395,10 +2454,12 @@
               }
             ],
             "default": null,
+            "description": "Connection the event belongs to.",
             "title": "Connection Id"
           },
           "detail": {
             "additionalProperties": true,
+            "description": "Extra event data.",
             "title": "Detail",
             "type": "object"
           },
@@ -2412,6 +2473,7 @@
               }
             ],
             "default": null,
+            "description": "Event id for webhook deliveries.",
             "title": "Event Id"
           },
           "id": {
@@ -2424,6 +2486,7 @@
               }
             ],
             "default": null,
+            "description": "Event id; also the `since` cursor.",
             "title": "Id"
           },
           "incident_id": {
@@ -2436,6 +2499,7 @@
               }
             ],
             "default": null,
+            "description": "Linked vendor incident, when there is one.",
             "title": "Incident Id"
           },
           "kind": {
@@ -2448,6 +2512,7 @@
               }
             ],
             "default": null,
+            "description": "Watch event kind (ticket.*, device.*, company.*).",
             "title": "Kind"
           },
           "new_status": {
@@ -2460,6 +2525,7 @@
               }
             ],
             "default": null,
+            "description": "Status after the change.",
             "title": "New Status"
           },
           "occurred_at": {
@@ -2472,6 +2538,7 @@
               }
             ],
             "default": null,
+            "description": "When the change happened (ISO 8601).",
             "title": "Occurred At"
           },
           "previous_status": {
@@ -2484,6 +2551,7 @@
               }
             ],
             "default": null,
+            "description": "Status before the change.",
             "title": "Previous Status"
           },
           "subject_ref": {
@@ -2496,6 +2564,7 @@
               }
             ],
             "default": null,
+            "description": "Reference to the changed object.",
             "title": "Subject Ref"
           },
           "summary": {
@@ -2508,6 +2577,7 @@
               }
             ],
             "default": null,
+            "description": "Short plain-language summary.",
             "title": "Summary"
           },
           "tenant_id": {
@@ -2520,6 +2590,7 @@
               }
             ],
             "default": null,
+            "description": "MSP tenant the event belongs to.",
             "title": "Tenant Id"
           },
           "type": {
@@ -2532,6 +2603,7 @@
               }
             ],
             "default": null,
+            "description": "Event type, such as ticket.created, resolved or attention_needed.",
             "title": "Type"
           },
           "vendor": {
@@ -2544,6 +2616,7 @@
               }
             ],
             "default": null,
+            "description": "Connector the event came from.",
             "title": "Vendor"
           },
           "vendor_id": {
@@ -2556,6 +2629,7 @@
               }
             ],
             "default": null,
+            "description": "The object's id in the vendor system.",
             "title": "Vendor Id"
           },
           "vendor_url": {
@@ -2568,6 +2642,7 @@
               }
             ],
             "default": null,
+            "description": "Link to the object in the vendor system, when known.",
             "title": "Vendor Url"
           }
         },
@@ -2578,6 +2653,7 @@
         "additionalProperties": false,
         "properties": {
           "events": {
+            "description": "One page of events.",
             "items": {
               "$ref": "#/components/schemas/Event"
             },
@@ -2594,9 +2670,11 @@
               }
             ],
             "default": null,
+            "description": "Pass as `cursor` to get the next page. Null on the last page.",
             "title": "Next Cursor"
           },
           "sandbox": {
+            "description": "True when the tenant's stack is simulated; false for production.",
             "title": "Sandbox",
             "type": "boolean"
           }
@@ -2822,6 +2900,7 @@
         "additionalProperties": false,
         "properties": {
           "features": {
+            "description": "One row per optional feature.",
             "items": {
               "$ref": "#/components/schemas/FeatureState"
             },
@@ -2829,10 +2908,12 @@
             "type": "array"
           },
           "sandbox": {
+            "description": "True when the tenant's stack is simulated; false for production.",
             "title": "Sandbox",
             "type": "boolean"
           },
           "tenant_id": {
+            "description": "MSP tenant id.",
             "title": "Tenant Id",
             "type": "string"
           }
@@ -2900,6 +2981,136 @@
         "title": "HTTPValidationError",
         "type": "object"
       },
+      "InstalledApplication": {
+        "additionalProperties": false,
+        "description": "One application an RMM software audit reports on a device.",
+        "properties": {
+          "category": {
+            "default": "unknown",
+            "description": "Software catalog category, or unknown.",
+            "title": "Category",
+            "type": "string"
+          },
+          "device_ref": {
+            "description": "source_id of the device the application is installed on.",
+            "title": "Device Ref",
+            "type": "string"
+          },
+          "install_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Install date as reported; format varies by vendor.",
+            "title": "Install Date"
+          },
+          "name": {
+            "description": "Application name as the RMM reported it.",
+            "title": "Name",
+            "type": "string"
+          },
+          "normalized_publisher": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Normalized publisher from the software catalog. Null when not recognized.",
+            "title": "Normalized Publisher"
+          },
+          "product": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Canonical product name from the software catalog. Null when not recognized.",
+            "title": "Product"
+          },
+          "publisher": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Publisher as the RMM reported it.",
+            "title": "Publisher"
+          },
+          "raw": {
+            "additionalProperties": true,
+            "description": "Read-only extra vendor fields. Same payload as vendor.native.",
+            "title": "Raw",
+            "type": "object"
+          },
+          "source": {
+            "description": "Connector the record came from, for example connectwise or halopsa.",
+            "title": "Source",
+            "type": "string"
+          },
+          "synced_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "When Bitlync last read this record from the source system (ISO 8601, UTC).",
+            "title": "Synced At"
+          },
+          "vendor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VendorEnvelope"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Read-only vendor envelope: connector, native id and the raw vendor object."
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Installed version as reported.",
+            "title": "Version"
+          }
+        },
+        "required": [
+          "source",
+          "device_ref",
+          "name"
+        ],
+        "title": "InstalledApplication",
+        "type": "object"
+      },
       "Member": {
         "additionalProperties": false,
         "description": "PSA technician / agent for the time picker (CW System Members; Halo Agents).\n\n``id`` is what CreateTimeEntryBody.member accepts. Public word is always\nmember \u2014 Halo maps Agents under the hood.",
@@ -2918,10 +3129,12 @@
             "title": "Active"
           },
           "display_name": {
+            "description": "Member's name for display.",
             "title": "Display Name",
             "type": "string"
           },
           "id": {
+            "description": "Member id to pass when logging time.",
             "title": "Id",
             "type": "string"
           },
@@ -2935,6 +3148,7 @@
               }
             ],
             "default": null,
+            "description": "When Bitlync last read this record from the source system (ISO 8601, UTC).",
             "title": "Synced At"
           },
           "vendor": {
@@ -2946,7 +3160,8 @@
                 "type": "null"
               }
             ],
-            "default": null
+            "default": null,
+            "description": "Read-only vendor envelope: connector, native id and the raw vendor object."
           }
         },
         "required": [
@@ -2969,9 +3184,11 @@
               }
             ],
             "default": null,
+            "description": "When the stored copy was last synced. Null when never synced.",
             "title": "Last Synced At"
           },
           "members": {
+            "description": "One page of technicians.",
             "items": {
               "$ref": "#/components/schemas/Member"
             },
@@ -2988,9 +3205,11 @@
               }
             ],
             "default": null,
+            "description": "Pass as `cursor` to get the next page. Null on the last page.",
             "title": "Next Cursor"
           },
           "sandbox": {
+            "description": "True when the tenant's stack is simulated; false for production.",
             "title": "Sandbox",
             "type": "boolean"
           },
@@ -3004,6 +3223,7 @@
               }
             ],
             "default": null,
+            "description": "store (synced copy) or live (read from the vendor now).",
             "title": "Served From"
           }
         },
@@ -3538,6 +3758,7 @@
               }
             ],
             "default": null,
+            "description": "Name of the assigned technician, when the PSA returns one.",
             "title": "Assigned To"
           },
           "company_name": {
@@ -3550,6 +3771,7 @@
               }
             ],
             "default": null,
+            "description": "Company (customer) name in the source system. Null when the vendor does not return it.",
             "title": "Company Name"
           },
           "company_source_id": {
@@ -3562,6 +3784,7 @@
               }
             ],
             "default": null,
+            "description": "The company's id in the source system.",
             "title": "Company Source Id"
           },
           "created_at": {
@@ -3574,9 +3797,11 @@
               }
             ],
             "default": null,
+            "description": "When the ticket was created (ISO 8601).",
             "title": "Created At"
           },
           "priority": {
+            "description": "Normalized priority: low, medium, high, critical or unknown.",
             "title": "Priority",
             "type": "string"
           },
@@ -3587,18 +3812,22 @@
             "type": "object"
           },
           "source": {
+            "description": "Connector the record came from, for example connectwise or halopsa.",
             "title": "Source",
             "type": "string"
           },
           "source_id": {
+            "description": "The record's id in the source system.",
             "title": "Source Id",
             "type": "string"
           },
           "status": {
+            "description": "Normalized status: new, in_progress, waiting, resolved, closed or unknown.",
             "title": "Status",
             "type": "string"
           },
           "summary": {
+            "description": "Ticket title or summary line.",
             "title": "Summary",
             "type": "string"
           },
@@ -3612,6 +3841,7 @@
               }
             ],
             "default": null,
+            "description": "When Bitlync last read this record from the source system (ISO 8601, UTC).",
             "title": "Synced At"
           },
           "updated_at": {
@@ -3624,6 +3854,7 @@
               }
             ],
             "default": null,
+            "description": "When the ticket last changed (ISO 8601).",
             "title": "Updated At"
           },
           "vendor": {
@@ -3635,7 +3866,8 @@
                 "type": "null"
               }
             ],
-            "default": null
+            "default": null,
+            "description": "Read-only vendor envelope: connector, native id and the raw vendor object."
           }
         },
         "required": [
@@ -3675,6 +3907,7 @@
               }
             ],
             "default": null,
+            "description": "When the stored copy was last synced. Null when never synced.",
             "title": "Last Synced At"
           },
           "next_cursor": {
@@ -3687,9 +3920,11 @@
               }
             ],
             "default": null,
+            "description": "Pass as `cursor` to get the next page. Null on the last page.",
             "title": "Next Cursor"
           },
           "sandbox": {
+            "description": "True when the tenant's stack is simulated; false for production.",
             "title": "Sandbox",
             "type": "boolean"
           },
@@ -3703,9 +3938,11 @@
               }
             ],
             "default": null,
+            "description": "store (synced copy) or live (read from the vendor now).",
             "title": "Served From"
           },
           "tickets": {
+            "description": "One page of tickets.",
             "items": {
               "$ref": "#/components/schemas/Ticket"
             },
@@ -3724,10 +3961,12 @@
         "additionalProperties": false,
         "properties": {
           "billable": {
+            "description": "Whether the time is billable.",
             "title": "Billable",
             "type": "boolean"
           },
           "hours": {
+            "description": "Hours logged.",
             "title": "Hours",
             "type": "number"
           },
@@ -3741,6 +3980,7 @@
               }
             ],
             "default": null,
+            "description": "Technician the time was logged for.",
             "title": "Member"
           },
           "raw": {
@@ -3750,10 +3990,12 @@
             "type": "object"
           },
           "source": {
+            "description": "Connector the record came from, for example connectwise or halopsa.",
             "title": "Source",
             "type": "string"
           },
           "source_id": {
+            "description": "The record's id in the source system.",
             "title": "Source Id",
             "type": "string"
           },
@@ -3767,6 +4009,7 @@
               }
             ],
             "default": null,
+            "description": "When Bitlync last read this record from the source system (ISO 8601, UTC).",
             "title": "Synced At"
           },
           "ticket_source_id": {
@@ -3779,6 +4022,7 @@
               }
             ],
             "default": null,
+            "description": "Id of the ticket the time was logged on.",
             "title": "Ticket Source Id"
           },
           "vendor": {
@@ -3790,7 +4034,8 @@
                 "type": "null"
               }
             ],
-            "default": null
+            "default": null,
+            "description": "Read-only vendor envelope: connector, native id and the raw vendor object."
           }
         },
         "required": [
@@ -3847,6 +4092,7 @@
         "description": "Read-only vendor escape hatch on a canonical object.",
         "properties": {
           "connector": {
+            "description": "Connector key of the source system.",
             "title": "Connector",
             "type": "string"
           },
@@ -3857,6 +4103,7 @@
             "type": "object"
           },
           "native_id": {
+            "description": "The object's id in the vendor system.",
             "title": "Native Id",
             "type": "string"
           }
@@ -9149,6 +9396,153 @@
           }
         ],
         "summary": "Import Billing Quantities Csv"
+      }
+    },
+    "/tenants/{tenant_id}/capabilities": {
+      "get": {
+        "description": "What each connected tool on this MSP supports, before you act: live\nor sandbox, connection health, the MSP's grants, features in effect,\nand per object (company, contact, ticket, agreement, billing_line,\ncustom_field, alert) supported, partial or missing, with the partial\nfields and why. Zero vendor calls.",
+        "operationId": "get_tenant_capabilities_tenants__tenant_id__capabilities_get",
+        "parameters": [
+          {
+            "examples": {
+              "sandbox-mainstreet": {
+                "summary": "Healthy seeded tenant (ConnectWise + NinjaOne + ScalePad)",
+                "value": "sandbox-mainstreet"
+              },
+              "sandbox-northline": {
+                "summary": "Degraded seeded tenant (HaloPSA scope fix path)",
+                "value": "sandbox-northline"
+              }
+            },
+            "in": "path",
+            "name": "tenant_id",
+            "required": true,
+            "schema": {
+              "title": "Tenant Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Tenant Capabilities Tenants Tenant Id Capabilities Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Deliberate API failure. Branch on `code`, not HTTP status alone."
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "Get Tenant Capabilities"
       }
     },
     "/tenants/{tenant_id}/commerce/agreement-line-mappings": {
