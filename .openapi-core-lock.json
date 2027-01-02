@@ -1,7 +1,7 @@
 {
   "core_repo": "BitLync-Inc/bitlync-core",
   "version": "0.101.0",
-  "sha256": "869a60a3fe091e2806547640f18842dac8d20a7c4db27a2ba21cec1565cec26e",
+  "sha256": "69081215c31865ad1d683214730634cca62a4d6a8b93e1ce1dd86528bd29715c",
   "export": "public",
   "pin_path": "docs/openapi/bitlync-openapi-0.101.0.json",
   "fix": "bitlync-core owns OpenAPI. Do not hand-edit openapi.json. Fix: from bitlync-core run bash scripts/openapi_sync_consumers.sh (opens PRs to docs + site) or workflow_dispatch openapi-sync. Never push the pin straight to main on consumers."
