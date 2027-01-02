@@ -61,7 +61,7 @@ Replace create/update only after reads match.
 - PSA company create is not supported (403 `company_create_not_supported`); the MSP creates companies. A distributor create is the distributor write.
 - Device write runs when the MSP turns on that grant.
 
-Every write: `dry_run` first, then apply. Same payload in sandbox. A refused write is HTTP 422 with a stable code, one English sentence, and a docs URL.
+Every write: `dry_run` first, then apply. Same payload in sandbox. A refused write can return HTTP 422 when the request is invalid or attempts an operation that is not allowed, HTTP 403 when the key does not have access or the operation is not permitted, or HTTP 409 when a feature is off or the write conflicts with current settings or state. These refusals have a stable code, one English sentence, and a docs URL.
 
 ## Phase 5 — Webhooks
 
